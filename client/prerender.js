@@ -1,7 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
+import process from "node:process";
 import { fileURLToPath } from "node:url";
 import { getRouteMeta } from "./src/data/seo.js";
+import { projects } from "./src/data/projects.js";
 import { blogs } from "./src/data/blogs.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -32,14 +34,11 @@ function injectRouteMeta(html, url) {
     .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${description}$2`);
 }
 
-// Authoritative routes to prerender
+// Authoritative routes to prerender (derived dynamically from projects & blogs)
 const routesToPrerender = [
   "/",
   "/projects",
-  "/projects/zuvo",
-  "/projects/kimiko",
-  "/projects/mycircle",
-  "/projects/whiteboard",
+  ...projects.map((p) => `/projects/${p.slug}`),
   "/experience",
   "/education",
   "/skills",
@@ -48,6 +47,8 @@ const routesToPrerender = [
 ];
 
 console.log("⚡ Pre-rendering routes for crawlers and SEO...");
+
+let failedCount = 0;
 
 for (const url of routesToPrerender) {
   try {
@@ -68,8 +69,14 @@ for (const url of routesToPrerender) {
     fs.writeFileSync(filePath, html);
     console.log(`✓ Prerendered ${url} -> ${filePath}`);
   } catch (err) {
+    failedCount += 1;
     console.error(`✗ Error prerendering ${url}:`, err);
   }
+}
+
+if (failedCount > 0) {
+  console.error(`❌ Static pre-rendering failed for ${failedCount} route(s).`);
+  process.exit(1);
 }
 
 console.log("✅ Static pre-rendering completed successfully!");

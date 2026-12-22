@@ -29,7 +29,8 @@ const ProjectPreviewModal = ({ isOpen, onClose, project, isDarkMode }) => {
   if (!isOpen || !project) return null;
 
   const url = project.link || project.liveUrl || project.certificateUrl;
-  const isImageOrPdf = url && (url.endsWith(".pdf") || url.endsWith(".jpg") || url.endsWith(".png"));
+  const githubUrl = project.github || project.repoUrl;
+  const isImageOrPdf = url && (url.endsWith(".pdf") || url.endsWith(".jpg") || url.endsWith(".png") || url.endsWith(".webp"));
 
   return (
     <div
@@ -84,9 +85,9 @@ const ProjectPreviewModal = ({ isOpen, onClose, project, isDarkMode }) => {
                 <ExternalLink className="w-4 h-4" />
               </a>
             )}
-            {project.github && (
+            {githubUrl && (
               <a
-                href={project.github}
+                href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`p-2 rounded-lg transition-colors ${

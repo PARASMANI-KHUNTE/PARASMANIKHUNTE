@@ -9,12 +9,16 @@ const Footer = () => {
   const { showToast } = useToast();
   const [copied, setCopied] = React.useState(false);
 
-  const handleCopyEmail = (e) => {
+  const handleCopyEmail = async (e) => {
     e.preventDefault();
-    navigator.clipboard.writeText(profile.email);
-    setCopied(true);
-    showToast(`Email copied: ${profile.email}`);
-    setTimeout(() => setCopied(false), 2000);
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      showToast(`Email copied: ${profile.email}`);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      showToast(`Could not copy automatically. Email: ${profile.email}`);
+    }
   };
 
   const socialLinks = [

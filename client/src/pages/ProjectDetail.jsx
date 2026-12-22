@@ -169,6 +169,37 @@ const ProjectDetail = () => {
           </section>
         )}
 
+        {/* Screenshots Gallery (if present) */}
+        {Array.isArray(project.screenshots) && project.screenshots.length > 0 && (
+          <section className="mb-12">
+            <h2 className="text-xl font-bold mb-4">Screenshots</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {project.screenshots.map((shot, idx) => (
+                <figure
+                  key={idx}
+                  className={`overflow-hidden rounded-2xl border ${
+                    isDarkMode ? "bg-gray-800/40 border-gray-800" : "bg-white border-gray-200"
+                  }`}
+                >
+                  <img
+                    src={shot.src}
+                    alt={shot.caption || `${project.title} screenshot ${idx + 1}`}
+                    loading="lazy"
+                    className="w-full aspect-video object-cover object-top"
+                  />
+                  {shot.caption && (
+                    <figcaption className={`px-4 py-2.5 text-xs font-medium ${
+                      isDarkMode ? "text-gray-400" : "text-gray-600"
+                    }`}>
+                      {shot.caption}
+                    </figcaption>
+                  )}
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Problem Statement (if filled) */}
         {isFilled(project.problem) && (
           <section className="mb-12">

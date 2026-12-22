@@ -113,6 +113,7 @@ export const projects = [
     Server --> Cache[(Redis)]
     Server --> Database[(MongoDB)]`,
     liveUrl: "https://mycircle-9gm5.onrender.com",
+    thumbnail: "/thumbnails/mycircle.png",
     repoUrl: "https://github.com/PARASMANI-KHUNTE/MyCircle",
     demoVideoUrl: null,
     featured: true
@@ -136,6 +137,7 @@ export const projects = [
     WebSockets <--> Backend[Node.js Express Engine]
     Backend --> AIModule[Multi-Provider AI Engine]`,
     liveUrl: "https://whiteboard-io-1.onrender.com",
+    thumbnail: "/thumbnails/whiteboard.png",
     repoUrl: "https://github.com/PARASMANI-KHUNTE/Whiteboard.io",
     demoVideoUrl: null,
     featured: false
@@ -157,6 +159,7 @@ export const projects = [
     stack: ["React", "Node.js", "Express", "Socket.io", "MongoDB"],
     category: "Full-Stack",
     liveUrl: "https://vaani-11o3.onrender.com",
+    thumbnail: "/thumbnails/vaani.png",
     repoUrl: "https://github.com/PARASMANI-KHUNTE/Vaani",
     featured: false
   },
@@ -167,6 +170,7 @@ export const projects = [
     stack: ["React", "Node.js", "Express", "MongoDB", "Redis", "Socket.io", "Tailwind CSS"],
     category: "Full-Stack",
     liveUrl: "https://leaderboard-xgi1.onrender.com/",
+    thumbnail: "/thumbnails/leaderboard.png",
     repoUrl: "https://github.com/PARASMANI-KHUNTE/Leaderboard",
     featured: false
   }

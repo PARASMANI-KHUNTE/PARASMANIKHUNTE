@@ -16,6 +16,7 @@ import { blogs } from "../data/blogs";
 import { profile } from "../data/profile";
 import { useTheme } from "../context/ThemeContext";
 import MermaidDiagram from "../components/MermaidDiagram";
+import ReadingProgress from "../components/common/ReadingProgress";
 
 const BlogDetail = () => {
   const { slug } = useParams();
@@ -54,6 +55,7 @@ const BlogDetail = () => {
         isDarkMode ? "bg-gray-900 text-white" : "bg-gray-50 text-gray-900"
       }`}
     >
+      <ReadingProgress />
       <article className="container mx-auto max-w-4xl">
         {/* Breadcrumb */}
         <div className="mb-8">

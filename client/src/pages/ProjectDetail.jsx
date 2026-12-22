@@ -3,6 +3,7 @@ import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, ExternalLink, Github, Layers, CheckCircle2 } from "lucide-react";
 import { projects } from "../data/projects";
 import { useTheme } from "../context/ThemeContext";
+import MermaidDiagram from "../components/MermaidDiagram";
 
 const ProjectDetail = () => {
   const { slug } = useParams();
@@ -93,10 +94,11 @@ const ProjectDetail = () => {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                title={project.liveUrl.includes("onrender.com") ? "Hosted on Render free tier (may take ~30s to wake on first load)" : "Open live demo"}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-medium text-sm transition-colors shadow-sm"
               >
                 <ExternalLink className="w-4 h-4" />
-                Live Demo
+                {project.liveUrl.includes("onrender.com") ? "Live Demo (Render Free Tier)" : "Live Demo"}
               </a>
             )}
             {isFilled(project.repoUrl) && (
@@ -193,16 +195,7 @@ const ProjectDetail = () => {
                 className="w-full rounded-xl object-contain mb-4"
               />
             ) : project.architectureMermaid ? (
-              <div className="space-y-4">
-                <div className={`p-4 rounded-xl font-mono text-xs overflow-x-auto ${
-                  isDarkMode ? "bg-gray-950 text-amber-300 border border-gray-800" : "bg-gray-100 text-gray-800 border border-gray-200"
-                }`}>
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-2">
-                    Service Flow Diagram
-                  </div>
-                  <pre className="whitespace-pre">{project.architectureMermaid}</pre>
-                </div>
-              </div>
+              <MermaidDiagram chart={project.architectureMermaid} isDarkMode={isDarkMode} />
             ) : null}
           </div>
         </section>

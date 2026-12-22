@@ -77,11 +77,28 @@ const BlogsSummarySection = () => {
                 </Link>
               </h3>
 
-              <p className={`text-xs leading-relaxed mb-4 ${
+              <p className={`text-xs leading-relaxed mb-3 ${
                 isDarkMode ? "text-gray-300" : "text-gray-600"
               }`}>
                 {post.summary}
               </p>
+
+              {Array.isArray(post.techStack) && post.techStack.length > 0 && (
+                <div className="flex flex-wrap gap-1 mb-4">
+                  {post.techStack.slice(0, 3).map((tech, idx) => (
+                    <span
+                      key={idx}
+                      className={`rounded px-2 py-0.5 text-[10px] font-medium ${
+                        isDarkMode
+                          ? "bg-gray-700/70 text-amber-300"
+                          : "bg-amber-50 text-amber-800 border border-amber-100"
+                      }`}
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
 
             <Link

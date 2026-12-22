@@ -8,9 +8,12 @@ import {
   ExternalLink,
   FileText,
   Github,
-  Layers
+  Layers,
+  Linkedin,
+  Mail
 } from "lucide-react";
 import { blogs } from "../data/blogs";
+import { profile } from "../data/profile";
 import { useTheme } from "../context/ThemeContext";
 import MermaidDiagram from "../components/MermaidDiagram";
 
@@ -227,11 +230,39 @@ const BlogDetail = () => {
         )}
 
         {/* Detailed Engineering Sections */}
+        {post.sections.length > 1 && (
+          <nav
+            aria-label="On this page"
+            className={`mb-8 p-4 rounded-2xl border ${
+              isDarkMode ? "bg-gray-800/40 border-gray-800" : "bg-white border-gray-200"
+            }`}
+          >
+            <div className="text-xs font-semibold uppercase tracking-wider text-amber-500 mb-2">
+              On this page
+            </div>
+            <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-sm">
+              {post.sections.map((section, idx) => (
+                <li key={idx}>
+                  <a
+                    href={`#section-${idx}`}
+                    className={`hover:text-amber-500 transition-colors ${
+                      isDarkMode ? "text-gray-300" : "text-gray-700"
+                    }`}
+                  >
+                    {section.heading}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+
         <div className="space-y-6 mb-10">
           {post.sections.map((section, idx) => (
             <section
               key={idx}
-              className={`p-6 rounded-2xl border ${
+              id={`section-${idx}`}
+              className={`scroll-mt-24 p-6 rounded-2xl border ${
                 isDarkMode
                   ? "bg-gray-800/40 border-gray-800 text-gray-300"
                   : "bg-white border-gray-200 text-gray-700"
@@ -275,6 +306,59 @@ const BlogDetail = () => {
             </div>
           </section>
         )}
+
+        {/* Contact / Resume CTA */}
+        <section
+          className={`mb-10 p-6 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+            isDarkMode
+              ? "bg-amber-500/5 border-amber-500/20"
+              : "bg-amber-50/70 border-amber-200"
+          }`}
+        >
+          <div>
+            <h2 className="text-lg font-bold mb-1">
+              Interested in discussing this system?
+            </h2>
+            <p className={`text-sm ${isDarkMode ? "text-gray-300" : "text-gray-600"}`}>
+              {profile.availability || "I'm open to SDE-1, Backend, and Full-Stack opportunities."}
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2 shrink-0">
+            <a
+              href={`mailto:${profile.email}`}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold transition-colors"
+            >
+              <Mail className="w-3.5 h-3.5" />
+              Email Me
+            </a>
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border text-xs font-semibold transition-colors ${
+                isDarkMode
+                  ? "bg-gray-800 border-gray-700 text-gray-200 hover:bg-gray-700"
+                  : "bg-white border-gray-300 text-gray-700 hover:bg-gray-50"
+              }`}
+            >
+              <Linkedin className="w-3.5 h-3.5" />
+              LinkedIn
+            </a>
+            <a
+              href={profile.resumePdf}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border text-xs font-semibold transition-colors ${
+                isDarkMode
+                  ? "bg-gray-800 border-gray-700 text-gray-200 hover:bg-gray-700"
+                  : "bg-white border-gray-300 text-gray-700 hover:bg-gray-50"
+              }`}
+            >
+              <FileText className="w-3.5 h-3.5" />
+              Resume
+            </a>
+          </div>
+        </section>
 
         {/* Footer Prev / Next Navigation */}
         <div className="pt-8 border-t border-gray-200 dark:border-gray-800 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-sm font-semibold">

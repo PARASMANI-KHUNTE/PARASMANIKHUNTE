@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, BookOpen, Clock } from "lucide-react";
 import { blogs } from "../../data/blogs";
 import { useTheme } from "../../context/ThemeContext";
+import BlogThumbnail from "../BlogThumbnail";
 
 const BlogsSummarySection = () => {
   const { isDarkMode } = useTheme();
@@ -39,12 +40,16 @@ const BlogsSummarySection = () => {
         {previewPosts.map((post) => (
           <article
             key={post.slug}
-            className={`rounded-2xl border p-5 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 ${
+            className={`overflow-hidden rounded-2xl border flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 ${
               isDarkMode
                 ? "bg-gray-800/60 border-gray-700/80 hover:border-amber-500/40"
                 : "bg-white border-gray-200 hover:border-amber-300 hover:shadow-md"
             }`}
           >
+            <Link to={`/blogs/${post.slug}`} className="block">
+              <BlogThumbnail post={post} />
+            </Link>
+            <div className="p-5 flex-1 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-2 mb-3">
                 <span
@@ -110,6 +115,7 @@ const BlogsSummarySection = () => {
               <BookOpen className="w-3.5 h-3.5" />
               Read →
             </Link>
+            </div>
           </article>
         ))}
       </div>

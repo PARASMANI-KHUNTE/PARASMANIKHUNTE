@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ExternalLink, Github, Code, Layers } from "lucide-react";
+import { ExternalLink, Github, Code, Layers, BookOpen } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
 
 const ProjectCard = ({ project, onPreview }) => {
@@ -124,18 +124,34 @@ const ProjectCard = ({ project, onPreview }) => {
         <div className={`mt-auto pt-4 border-t flex items-center justify-between text-xs ${
           isDarkMode ? "border-gray-700/60" : "border-gray-100"
         }`}>
-          {projectUrl ? (
-            <Link
-              to={projectUrl}
-              className={`font-semibold transition-colors ${
-                isDarkMode ? "text-amber-400 hover:text-amber-300" : "text-amber-600 hover:text-amber-700"
-              }`}
-            >
-              Case Study →
-            </Link>
-          ) : (
-            <span className="text-gray-400">Project</span>
-          )}
+          <div className="flex items-center gap-3">
+            {projectUrl ? (
+              <Link
+                to={projectUrl}
+                className={`font-semibold transition-colors ${
+                  isDarkMode ? "text-amber-400 hover:text-amber-300" : "text-amber-600 hover:text-amber-700"
+                }`}
+              >
+                Case Study →
+              </Link>
+            ) : (
+              <span className="text-gray-400">Project</span>
+            )}
+            {project.slug && (
+              <Link
+                to={`/blogs/${project.slug}`}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-semibold transition-colors ${
+                  isDarkMode
+                    ? "bg-amber-500/10 text-amber-400 hover:bg-amber-500/20"
+                    : "bg-amber-50 text-amber-700 hover:bg-amber-100"
+                }`}
+                title={`Read ${project.title} blog`}
+              >
+                <BookOpen className="h-3.5 w-3.5" />
+                Read
+              </Link>
+            )}
+          </div>
 
           <div className="flex items-center gap-2">
             {project.liveUrl || project.link ? (

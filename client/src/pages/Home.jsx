@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import HeroSection from "../components/home/HeroSection";
 import FeaturedProjectsSection from "../components/home/FeaturedProjectsSection";
 import ExperienceSummarySection from "../components/home/ExperienceSummarySection";
+import BlogsSummarySection from "../components/home/BlogsSummarySection";
 import SkillsSummarySection from "../components/home/SkillsSummarySection";
 import HackathonsSection from "../components/home/HackathonsSection";
 import ContactSection from "../components/home/ContactSection";
@@ -36,6 +37,9 @@ const Home = () => {
 
         {/* 3. Experience Summary */}
         <ExperienceSummarySection />
+
+        {/* 4. Blogs Summary */}
+        <BlogsSummarySection />
 
         {/* 4. Skills (3 Groups) */}
         <SkillsSummarySection />

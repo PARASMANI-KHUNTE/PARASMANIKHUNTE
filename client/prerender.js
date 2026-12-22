@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { getRouteMeta } from "./src/data/seo.js";
+import { blogs } from "./src/data/blogs.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const toAbsolute = (p) => path.resolve(__dirname, p);
@@ -41,7 +42,9 @@ const routesToPrerender = [
   "/projects/whiteboard",
   "/experience",
   "/education",
-  "/skills"
+  "/skills",
+  "/blogs",
+  ...blogs.map((b) => `/blogs/${b.slug}`)
 ];
 
 console.log("⚡ Pre-rendering routes for crawlers and SEO...");

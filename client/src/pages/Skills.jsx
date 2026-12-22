@@ -1,7 +1,8 @@
 import React from "react";
-import { CheckCircle2, Code2, Database, Wrench } from "lucide-react";
+import { Code2, Database, Wrench } from "lucide-react";
 import { skillGroups } from "../data/skills";
 import { useTheme } from "../context/ThemeContext";
+import SkillIcon from "../components/SkillIcon";
 
 const Skills = () => {
   const { isDarkMode } = useTheme();
@@ -73,7 +74,7 @@ const Skills = () => {
                         isDarkMode ? "text-gray-200" : "text-gray-700"
                       }`}
                     >
-                      <CheckCircle2 className="w-4 h-4 text-amber-500 shrink-0" />
+                      <SkillIcon skill={skill} />
                       <span>{skill}</span>
                     </li>
                   ))}

@@ -1,8 +1,9 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Code2, Database, Wrench } from "lucide-react";
 import { skillGroups } from "../../data/skills";
 import { useTheme } from "../../context/ThemeContext";
+import SkillIcon from "../SkillIcon";
 
 const SkillsSummarySection = () => {
   const { isDarkMode } = useTheme();
@@ -30,7 +31,14 @@ const SkillsSummarySection = () => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {skillGroups.map((group) => (
+        {skillGroups.map((group) => {
+          const GroupIcon =
+            group.category === "Backend"
+              ? Code2
+              : group.category === "Data and AI"
+              ? Database
+              : Wrench;
+          return (
           <div
             key={group.category}
             className={`p-6 rounded-2xl border transition-colors ${
@@ -40,7 +48,10 @@ const SkillsSummarySection = () => {
             }`}
           >
             <h3 className="text-base font-bold mb-4 flex items-center justify-between">
-              <span>{group.category}</span>
+              <span className="inline-flex items-center gap-2">
+                <GroupIcon className="w-4 h-4 text-amber-500" />
+                {group.category}
+              </span>
               <span className={`text-xs font-normal px-2 py-0.5 rounded-full ${
                 isDarkMode ? "bg-gray-700 text-gray-300" : "bg-gray-100 text-gray-600"
               }`}>
@@ -56,13 +67,14 @@ const SkillsSummarySection = () => {
                     isDarkMode ? "text-gray-300" : "text-gray-700"
                   }`}
                 >
-                  <CheckCircle2 className="w-4 h-4 text-amber-500 shrink-0" />
+                  <SkillIcon skill={skill} />
                   <span>{skill}</span>
                 </li>
               ))}
             </ul>
           </div>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

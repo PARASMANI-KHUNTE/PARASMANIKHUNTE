@@ -106,6 +106,28 @@ const Blogs = () => {
                 }`}>
                   {post.summary}
                 </p>
+
+                {Array.isArray(post.techStack) && post.techStack.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 mb-4">
+                    {post.techStack.slice(0, 4).map((tech, idx) => (
+                      <span
+                        key={idx}
+                        className={`rounded-md px-2 py-0.5 text-[11px] font-medium ${
+                          isDarkMode
+                            ? "bg-gray-700/70 text-amber-300"
+                            : "bg-amber-50 text-amber-800 border border-amber-100"
+                        }`}
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                    {post.techStack.length > 4 && (
+                      <span className={`text-[11px] px-1.5 py-0.5 ${isDarkMode ? "text-gray-400" : "text-gray-500"}`}>
+                        +{post.techStack.length - 4}
+                      </span>
+                    )}
+                  </div>
+                )}
               </div>
 
               <div className={`pt-4 border-t flex items-center justify-between text-xs ${

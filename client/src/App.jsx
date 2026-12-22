@@ -14,12 +14,14 @@ import NotFound from "./pages/NotFound";
 import { ThemeProvider } from "./context/ThemeContext";
 import { ToastProvider } from "./context/ToastContext";
 import Layout from "./components/common/Layout";
+import ScrollToTop from "./components/common/ScrollToTop";
 import { getRouteMeta } from "./data/seo";
 
 const RouteMeta = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
+    window.scrollTo(0, 0);
     const meta = getRouteMeta(pathname);
     document.title = meta.title;
 
@@ -51,6 +53,7 @@ export const AppRoutes = () => {
         </Routes>
       </Layout>
       <Footer />
+      <ScrollToTop />
     </div>
   );
 };

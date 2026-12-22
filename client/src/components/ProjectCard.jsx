@@ -21,6 +21,18 @@ const ProjectCard = ({ project, onPreview }) => {
 
   const projectUrl = project.slug ? `/projects/${project.slug}` : null;
 
+  const getGithubOgUrl = (repoUrl) => {
+    if (!repoUrl) return null;
+    const match = repoUrl.match(/github\.com\/([^/]+)\/([^/#?]+)/i);
+    if (!match) return null;
+    return `https://opengraph.githubassets.com/1/${match[1]}/${match[2]}`;
+  };
+
+  const hasLive = Boolean(project.liveUrl || project.link);
+  const thumbnailSrc =
+    (hasLive && project.thumbnail) ||
+    getGithubOgUrl(project.repoUrl || project.github);
+
   return (
     <article
       className={`relative overflow-hidden rounded-2xl border transition-all duration-200 flex flex-col h-full hover:-translate-y-1 ${
@@ -29,6 +41,29 @@ const ProjectCard = ({ project, onPreview }) => {
           : "bg-white border-gray-200 hover:border-amber-300 hover:shadow-md"
       }`}
     >
+      {thumbnailSrc && (
+        <div
+          className={`relative aspect-video w-full overflow-hidden border-b ${
+            isDarkMode ? "border-gray-700/80 bg-gray-900" : "border-gray-200 bg-gray-100"
+          }`}
+        >
+          <img
+            src={thumbnailSrc}
+            alt={`${project.title} preview`}
+            loading="lazy"
+            className="h-full w-full object-cover object-top"
+          />
+          <span
+            className={`absolute top-2.5 right-2.5 rounded-full px-2.5 py-0.5 text-[10px] font-semibold backdrop-blur-sm ${
+              hasLive && project.thumbnail
+                ? "bg-emerald-500/90 text-white"
+                : "bg-gray-900/80 text-gray-200"
+            }`}
+          >
+            {hasLive && project.thumbnail ? "Live Preview" : "GitHub"}
+          </span>
+        </div>
+      )}
       <div className="p-6 flex-1 flex flex-col">
         {/* Header */}
         <div className="mb-3 flex items-start justify-between gap-3">

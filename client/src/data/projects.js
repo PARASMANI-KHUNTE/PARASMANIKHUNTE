@@ -41,6 +41,13 @@ export const projects = [
     Domain --> LiveKit[LiveKit WebRTC]
     Gateway -.-> OTel[OpenTelemetry -> Jaeger & Prometheus]`,
     liveUrl: null,
+    thumbnail: "/thumbnails/zuvo-explore.png",
+    screenshots: [
+      { src: "/thumbnails/zuvo-landing.png", caption: "Landing Page" },
+      { src: "/thumbnails/zuvo-explore.png", caption: "Explore Masonry & Marketplace" },
+      { src: "/thumbnails/zuvo-feed.png", caption: "Home Feed & Org Context" },
+      { src: "/thumbnails/zuvo-auth.png", caption: "Authentication & Onboarding" }
+    ],
     repoUrl: "https://github.com/PARASMANI-KHUNTE/Zuvo",
     demoVideoUrl: null,
     featured: true

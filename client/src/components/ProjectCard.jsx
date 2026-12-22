@@ -30,7 +30,7 @@ const ProjectCard = ({ project, onPreview }) => {
 
   const hasLive = Boolean(project.liveUrl || project.link);
   const thumbnailSrc =
-    (hasLive && project.thumbnail) ||
+    project.thumbnail ||
     getGithubOgUrl(project.repoUrl || project.github);
 
   return (
@@ -57,10 +57,12 @@ const ProjectCard = ({ project, onPreview }) => {
             className={`absolute top-2.5 right-2.5 rounded-full px-2.5 py-0.5 text-[10px] font-semibold backdrop-blur-sm ${
               hasLive && project.thumbnail
                 ? "bg-emerald-500/90 text-white"
+                : project.thumbnail
+                ? "bg-amber-500/90 text-white"
                 : "bg-gray-900/80 text-gray-200"
             }`}
           >
-            {hasLive && project.thumbnail ? "Live Preview" : "GitHub"}
+            {hasLive && project.thumbnail ? "Live Preview" : project.thumbnail ? "Preview" : "GitHub"}
           </span>
         </div>
       )}

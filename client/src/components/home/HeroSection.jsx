@@ -10,9 +10,16 @@ const HeroSection = ({ onOpenCvPreview }) => {
     <section className="py-12 md:py-20 flex flex-col md:flex-row items-center justify-between gap-10 max-w-5xl mx-auto">
       {/* Left text column */}
       <div className="flex-1 text-center md:text-left">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold mb-4 bg-amber-500/10 text-amber-500 border border-amber-500/20">
-          <MapPin className="w-3.5 h-3.5" />
-          <span>{profile.location}</span>
+        <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-4">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-500 border border-amber-500/20">
+            <MapPin className="w-3.5 h-3.5" />
+            <span>{profile.location}</span>
+          </div>
+          {profile.availability && (
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+              <span>{profile.availability}</span>
+            </div>
+          )}
         </div>
 
         <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-3">

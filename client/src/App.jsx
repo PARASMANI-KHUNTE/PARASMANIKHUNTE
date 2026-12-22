@@ -1,5 +1,5 @@
-import React from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import React, { useEffect } from "react";
+import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
@@ -8,9 +8,28 @@ import ProjectDetail from "./pages/ProjectDetail";
 import Education from "./pages/Education";
 import Experience from "./pages/Experience";
 import Skills from "./pages/Skills";
+import NotFound from "./pages/NotFound";
 import { ThemeProvider } from "./context/ThemeContext";
 import { ToastProvider } from "./context/ToastContext";
 import Layout from "./components/common/Layout";
+import { getRouteMeta } from "./data/seo";
+
+const RouteMeta = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const meta = getRouteMeta(pathname);
+    document.title = meta.title;
+
+    const descTag = document.querySelector('meta[name="description"]');
+    if (descTag) descTag.setAttribute("content", meta.description);
+
+    const canonicalTag = document.querySelector('link[rel="canonical"]');
+    if (canonicalTag) canonicalTag.setAttribute("href", meta.canonical);
+  }, [pathname]);
+
+  return null;
+};
 
 export const AppRoutes = () => {
   return (
@@ -24,6 +43,7 @@ export const AppRoutes = () => {
           <Route path="/education" element={<Education />} />
           <Route path="/experience" element={<Experience />} />
           <Route path="/skills" element={<Skills />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </Layout>
       <Footer />
@@ -36,6 +56,7 @@ const App = () => {
     <ThemeProvider>
       <ToastProvider>
         <Router>
+          <RouteMeta />
           <AppRoutes />
         </Router>
       </ToastProvider>

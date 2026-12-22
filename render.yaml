@@ -16,5 +16,29 @@ services:
         value: nosniff
     routes:
       - type: rewrite
+        source: /projects
+        destination: /projects/index.html
+      - type: rewrite
+        source: /projects/zuvo
+        destination: /projects/zuvo/index.html
+      - type: rewrite
+        source: /projects/kimiko
+        destination: /projects/kimiko/index.html
+      - type: rewrite
+        source: /projects/mycircle
+        destination: /projects/mycircle/index.html
+      - type: rewrite
+        source: /projects/whiteboard
+        destination: /projects/whiteboard/index.html
+      - type: rewrite
+        source: /experience
+        destination: /experience/index.html
+      - type: rewrite
+        source: /education
+        destination: /education/index.html
+      - type: rewrite
+        source: /skills
+        destination: /skills/index.html
+      - type: rewrite
         source: /*
         destination: /index.html

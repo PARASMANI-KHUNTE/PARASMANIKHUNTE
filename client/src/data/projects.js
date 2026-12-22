@@ -41,12 +41,12 @@ export const projects = [
     Domain --> LiveKit[LiveKit WebRTC]
     Gateway -.-> OTel[OpenTelemetry -> Jaeger & Prometheus]`,
     liveUrl: null,
-    thumbnail: "/thumbnails/zuvo-explore.png",
+    thumbnail: "/thumbnails/zuvo-explore.webp",
     screenshots: [
-      { src: "/thumbnails/zuvo-landing.png", caption: "Landing Page" },
-      { src: "/thumbnails/zuvo-explore.png", caption: "Explore Masonry & Marketplace" },
-      { src: "/thumbnails/zuvo-feed.png", caption: "Home Feed & Org Context" },
-      { src: "/thumbnails/zuvo-auth.png", caption: "Authentication & Onboarding" }
+      { src: "/thumbnails/zuvo-landing.webp", caption: "Landing Page" },
+      { src: "/thumbnails/zuvo-explore.webp", caption: "Explore Masonry & Marketplace" },
+      { src: "/thumbnails/zuvo-feed.webp", caption: "Home Feed & Org Context" },
+      { src: "/thumbnails/zuvo-auth.webp", caption: "Authentication & Onboarding" }
     ],
     repoUrl: "https://github.com/PARASMANI-KHUNTE/Zuvo",
     demoVideoUrl: null,
@@ -120,7 +120,7 @@ export const projects = [
     Server --> Cache[(Redis)]
     Server --> Database[(MongoDB)]`,
     liveUrl: "https://mycircle-9gm5.onrender.com",
-    thumbnail: "/thumbnails/mycircle.png",
+    thumbnail: "/thumbnails/mycircle.webp",
     repoUrl: "https://github.com/PARASMANI-KHUNTE/MyCircle",
     demoVideoUrl: null,
     featured: true
@@ -144,7 +144,7 @@ export const projects = [
     WebSockets <--> Backend[Node.js Express Engine]
     Backend --> AIModule[Multi-Provider AI Engine]`,
     liveUrl: "https://whiteboard-io-1.onrender.com",
-    thumbnail: "/thumbnails/whiteboard.png",
+    thumbnail: "/thumbnails/whiteboard.webp",
     repoUrl: "https://github.com/PARASMANI-KHUNTE/Whiteboard.io",
     demoVideoUrl: null,
     featured: false
@@ -166,7 +166,7 @@ export const projects = [
     stack: ["React", "Node.js", "Express", "Socket.io", "MongoDB"],
     category: "Full-Stack",
     liveUrl: "https://vaani-11o3.onrender.com",
-    thumbnail: "/thumbnails/vaani.png",
+    thumbnail: "/thumbnails/vaani.webp",
     repoUrl: "https://github.com/PARASMANI-KHUNTE/Vaani",
     featured: false
   },
@@ -177,7 +177,7 @@ export const projects = [
     stack: ["React", "Node.js", "Express", "MongoDB", "Redis", "Socket.io", "Tailwind CSS"],
     category: "Full-Stack",
     liveUrl: "https://leaderboard-xgi1.onrender.com/",
-    thumbnail: "/thumbnails/leaderboard.png",
+    thumbnail: "/thumbnails/leaderboard.webp",
     repoUrl: "https://github.com/PARASMANI-KHUNTE/Leaderboard",
     featured: false
   }

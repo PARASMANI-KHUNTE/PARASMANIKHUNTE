@@ -7,9 +7,9 @@ import { useTheme } from "../../context/ThemeContext";
 const BlogsSummarySection = () => {
   const { isDarkMode } = useTheme();
   const previewPosts = [
+    blogs.find((b) => b.slug === "cracking-internships-during-college"),
     blogs.find((b) => b.slug === "zuvo"),
-    blogs.find((b) => b.slug === "kimiko"),
-    blogs.find((b) => b.slug === "internship-hybrowlabs")
+    blogs.find((b) => b.slug === "kimiko")
   ].filter(Boolean);
 
   return (

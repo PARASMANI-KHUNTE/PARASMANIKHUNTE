@@ -43,6 +43,9 @@ services:
         source: /blogs
         destination: /blogs/index.html
       - type: rewrite
+        source: /blogs/cracking-internships-during-college
+        destination: /blogs/cracking-internships-during-college/index.html
+      - type: rewrite
         source: /blogs/zuvo
         destination: /blogs/zuvo/index.html
       - type: rewrite

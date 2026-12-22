@@ -91,10 +91,10 @@ export const blogs = [
       "Docker"
     ],
     screenshots: [
-      { src: "/thumbnails/zuvo-landing.png", caption: "Zuvo Landing Page" },
-      { src: "/thumbnails/zuvo-explore.png", caption: "Explore Masonry & Marketplace" },
-      { src: "/thumbnails/zuvo-feed.png", caption: "Home Feed & Org Context" },
-      { src: "/thumbnails/zuvo-auth.png", caption: "Authentication & Onboarding" }
+      { src: "/thumbnails/zuvo-landing.webp", caption: "Zuvo Landing Page" },
+      { src: "/thumbnails/zuvo-explore.webp", caption: "Explore Masonry & Marketplace" },
+      { src: "/thumbnails/zuvo-feed.webp", caption: "Home Feed & Org Context" },
+      { src: "/thumbnails/zuvo-auth.webp", caption: "Authentication & Onboarding" }
     ],
     architectureMermaid: `flowchart TD
     Client[Web Next.js & Mobile Expo] --> Nginx[Nginx Reverse Proxy]
@@ -241,7 +241,7 @@ export const blogs = [
       "Docker"
     ],
     screenshots: [
-      { src: "/thumbnails/mycircle.png", caption: "MyCircle Live Web Landing" }
+      { src: "/thumbnails/mycircle.webp", caption: "MyCircle Live Web Landing" }
     ],
     architectureMermaid: `flowchart TD
     Web[React + Vite Web Client] --> API[Node.js / Express API]
@@ -297,7 +297,7 @@ export const blogs = [
       "Gemini / Groq / NIM / Ollama"
     ],
     screenshots: [
-      { src: "/thumbnails/whiteboard.png", caption: "Whiteboard.io Solo & Multiplayer Workspace" }
+      { src: "/thumbnails/whiteboard.webp", caption: "Whiteboard.io Solo & Multiplayer Workspace" }
     ],
     architectureMermaid: `flowchart LR
     U1[User 1 Canvas + WebRTC] <-->|Socket.io + Signaling| Server[Node.js / Express Engine]
@@ -406,7 +406,7 @@ export const blogs = [
       "Cloudinary"
     ],
     screenshots: [
-      { src: "/thumbnails/vaani.png", caption: "Vaani Live Web Application" }
+      { src: "/thumbnails/vaani.webp", caption: "Vaani Live Web Application" }
     ],
     architectureMermaid: `flowchart TD
     Web[React + Vite Web] --> API[Express + Socket.IO Server]
@@ -458,7 +458,7 @@ export const blogs = [
       "Cloudinary"
     ],
     screenshots: [
-      { src: "/thumbnails/leaderboard.png", caption: "EliteBoards Live Web Portal" }
+      { src: "/thumbnails/leaderboard.webp", caption: "EliteBoards Live Web Portal" }
     ],
     architectureMermaid: `flowchart TD
     Web[React 19 Web Portal] <-->|REST & Socket.IO| API[Express 5 API]

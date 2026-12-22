@@ -9,11 +9,15 @@ const ContactSection = () => {
   const { showToast } = useToast();
   const [copied, setCopied] = useState(false);
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(profile.email);
-    setCopied(true);
-    showToast(`Email copied: ${profile.email}`);
-    setTimeout(() => setCopied(false), 2000);
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      showToast(`Email copied: ${profile.email}`);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      showToast(`Could not copy automatically. Email: ${profile.email}`);
+    }
   };
 
   return (

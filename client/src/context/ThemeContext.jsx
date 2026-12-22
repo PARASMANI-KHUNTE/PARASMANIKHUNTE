@@ -3,31 +3,37 @@ import React, { createContext, useContext, useState, useEffect } from "react";
 const ThemeContext = createContext();
 
 export const ThemeProvider = ({ children }) => {
-  const [isDarkMode, setIsDarkMode] = useState(() => {
-    if (typeof window !== "undefined" && window.localStorage) {
-      const savedTheme = localStorage.getItem("theme");
-      if (savedTheme) return savedTheme === "dark";
-      if (window.matchMedia) {
-        return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  // Always start with true to match SSR output and avoid hydration mismatches
+  const [isDarkMode, setIsDarkMode] = useState(true);
+  const [hasHydrated, setHasHydrated] = useState(false);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const savedTheme = window.localStorage?.getItem("theme");
+      if (savedTheme === "light") {
+        setIsDarkMode(false);
+      } else if (savedTheme === "dark") {
+        setIsDarkMode(true);
+      } else if (window.matchMedia) {
+        setIsDarkMode(window.matchMedia("(prefers-color-scheme: dark)").matches);
       }
+      setHasHydrated(true);
     }
-    return true; // Default to dark mode
-  });
+  }, []);
 
   const toggleTheme = () => {
     setIsDarkMode((prev) => !prev);
   };
 
   useEffect(() => {
-    if (typeof window !== "undefined" && window.localStorage) {
-      localStorage.setItem("theme", isDarkMode ? "dark" : "light");
-      if (isDarkMode) {
-        document.documentElement.classList.add("dark");
-      } else {
-        document.documentElement.classList.remove("dark");
-      }
+    if (!hasHydrated || typeof window === "undefined") return;
+    window.localStorage?.setItem("theme", isDarkMode ? "dark" : "light");
+    if (isDarkMode) {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
     }
-  }, [isDarkMode]);
+  }, [isDarkMode, hasHydrated]);
 
   return (
     <ThemeContext.Provider value={{ isDarkMode, toggleTheme }}>

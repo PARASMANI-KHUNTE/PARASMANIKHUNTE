@@ -8,7 +8,7 @@ const Blogs = () => {
   const { isDarkMode } = useTheme();
   const [filter, setFilter] = useState("All");
 
-  const filters = ["All", "Project", "Internship"];
+  const filters = ["All", "Journey", "Project", "Internship"];
   const filteredBlogs =
     filter === "All" ? blogs : blogs.filter((b) => b.type === filter);
 
@@ -38,7 +38,8 @@ const Blogs = () => {
         <div className="flex justify-center gap-2">
           {filters.map((tab) => {
             const active = filter === tab;
-            const label = tab === "All" ? "All Posts" : `${tab}s`;
+            const label =
+              tab === "All" ? "All Posts" : tab === "Journey" ? "Journey" : `${tab}s`;
             return (
               <button
                 key={tab}
@@ -77,6 +78,10 @@ const Blogs = () => {
                         ? isDarkMode
                           ? "bg-amber-500/10 text-amber-400 border border-amber-500/20"
                           : "bg-amber-50 text-amber-700 border border-amber-200"
+                        : post.type === "Journey"
+                        ? isDarkMode
+                          ? "bg-sky-500/10 text-sky-400 border border-sky-500/20"
+                          : "bg-sky-50 text-sky-700 border border-sky-200"
                         : isDarkMode
                         ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
                         : "bg-emerald-50 text-emerald-700 border border-emerald-200"

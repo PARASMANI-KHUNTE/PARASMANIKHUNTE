@@ -1,4 +1,61 @@
 export const blogs = [
+  // FEATURED CAREER / JOURNEY POST
+  {
+    slug: "cracking-internships-during-college",
+    projectSlug: null,
+    type: "Journey",
+    title: "How I Cracked Internships in College (and Why I Turned Down Full-Time Offers for My MCA)",
+    summary:
+      "From knowing only Python and MySQL in 2022 to landing multiple internships by 2024, turning down full-time offers to complete my BCA and MCA with zero gaps, and now being ready to join full-time in my 4th semester.",
+    tag: "Career & Academics",
+    readTime: "5 min read",
+    repoUrl: null,
+    liveUrl: null,
+    metrics: [
+      { label: "Timeline", value: "2022 – 2027 (No Gap)" },
+      { label: "Internships", value: "4 Completed (2024–2025)" },
+      { label: "Availability", value: "4th Sem · Ready to Join" }
+    ],
+    techStack: [
+      "Python & MySQL",
+      "HTML / CSS / JS",
+      "React & Express",
+      "Node.js & TypeScript",
+      "Distributed Systems",
+      "Microservices",
+      "RAG & AI/ML"
+    ],
+    architectureMermaid: `flowchart LR
+    Y2022["2022: Joined BCA at GGU<br/>(Python & MySQL)"] --> Y1["1st Year BCA<br/>(HTML, CSS, JS)"]
+    Y1 --> Y2["2nd Year BCA<br/>(React & Express)"]
+    Y2 --> Int["Late 2024 – Apr 2025<br/>4 Internships + 2 Offers"]
+    Int --> MCA["2025: Joined MCA (No Gap)<br/>Distributed Systems, Microservices, RAG, AI/ML"]
+    MCA --> Now["4th Sem MCA<br/>No Commitments · Ready for Full-Time"]`,
+    sections: [
+      {
+        heading: "Why My Internships Were Short-Duration",
+        body: "A question recruiters often ask when looking at my experience timeline is why my internships ran for 1–3 months instead of converting into long-term full-time roles. The reason was strictly academic commitments—not performance. At the end of my internships, I received full-time job offers (including two offers by April 2025), but I had to turn them down because I was committed to completing my degree requirements without dropping out or compromising my coursework."
+      },
+      {
+        heading: "2022–2024: Starting from Python & MySQL to Full-Stack",
+        body: "When I joined my BCA at Guru Ghasidas Vishwavidyalaya (GGU) in 2022, I only knew Python and MySQL. Instead of waiting for the curriculum to catch up, I stacked one practical layer each year:",
+        bullets: [
+          "1st Year (BCA): Built a solid foundation in HTML, CSS, and JavaScript.",
+          "2nd Year (BCA): Moved into full-stack web development with React and Express.js, shipping end-to-end projects.",
+          "Late 2024 – April 2025: Cracked four remote internships (Elite Tech, Bluestock Fintech, Akkuraa IT Services, and Hybrowlabs Technologies) while managing college exams and classes."
+        ]
+      },
+      {
+        heading: "Choosing MCA Over Early Full-Time Offers (Zero Gap)",
+        body: "By April 2025, I had two full-time job offers on the table. Rather than stopping at a bachelor's degree, I decided to pursue my Master of Computer Applications (MCA) immediately with zero gap. During my MCA, I pushed far beyond CRUD apps—learning distributed systems, microservices, RAG pipelines, and applied AI/ML, and building systems like Zuvo, Kimiko AI, and MyCircle alongside my studies."
+      },
+      {
+        heading: "1st Year MCA Offers & Where I Stand Today",
+        body: "Even during my 1st year of MCA, I continued receiving offers, but college attendance and academic commitments meant I still couldn't join a full-time role. Now I am in my 4th semester—all major academic commitments are behind me, and I am completely free to join a full-time SDE-1, Backend, or Full-Stack role."
+      }
+    ]
+  },
+
   // PROJECT 1: ZUVO
   {
     slug: "zuvo",

@@ -1,6 +1,6 @@
 import React from "react";
 import { useParams, Link } from "react-router-dom";
-import { ArrowLeft, ExternalLink, Github, Layers, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ExternalLink, Github, Layers, CheckCircle2, BookOpen } from "lucide-react";
 import { projects } from "../data/projects";
 import { useTheme } from "../context/ThemeContext";
 import MermaidDiagram from "../components/MermaidDiagram";
@@ -89,6 +89,17 @@ const ProjectDetail = () => {
 
           {/* Links Bar */}
           <div className="flex flex-wrap gap-3">
+            <Link
+              to={`/blogs/${project.slug}`}
+              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border text-sm font-medium transition-colors ${
+                isDarkMode
+                  ? "bg-amber-500/10 border-amber-500/30 text-amber-400 hover:bg-amber-500/20"
+                  : "bg-amber-50 border-amber-200 text-amber-700 hover:bg-amber-100"
+              }`}
+            >
+              <BookOpen className="w-4 h-4" />
+              Read Blog
+            </Link>
             {isFilled(project.liveUrl) && (
               <a
                 href={project.liveUrl}

@@ -8,6 +8,8 @@ import ProjectDetail from "./pages/ProjectDetail";
 import Education from "./pages/Education";
 import Experience from "./pages/Experience";
 import Skills from "./pages/Skills";
+import Blogs from "./pages/Blogs";
+import BlogDetail from "./pages/BlogDetail";
 import NotFound from "./pages/NotFound";
 import { ThemeProvider } from "./context/ThemeContext";
 import { ToastProvider } from "./context/ToastContext";
@@ -43,6 +45,8 @@ export const AppRoutes = () => {
           <Route path="/education" element={<Education />} />
           <Route path="/experience" element={<Experience />} />
           <Route path="/skills" element={<Skills />} />
+          <Route path="/blogs" element={<Blogs />} />
+          <Route path="/blogs/:slug" element={<BlogDetail />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Layout>

@@ -40,5 +40,41 @@ services:
         source: /skills
         destination: /skills/index.html
       - type: rewrite
+        source: /blogs
+        destination: /blogs/index.html
+      - type: rewrite
+        source: /blogs/zuvo
+        destination: /blogs/zuvo/index.html
+      - type: rewrite
+        source: /blogs/kimiko
+        destination: /blogs/kimiko/index.html
+      - type: rewrite
+        source: /blogs/mycircle
+        destination: /blogs/mycircle/index.html
+      - type: rewrite
+        source: /blogs/whiteboard
+        destination: /blogs/whiteboard/index.html
+      - type: rewrite
+        source: /blogs/synapse
+        destination: /blogs/synapse/index.html
+      - type: rewrite
+        source: /blogs/vaani
+        destination: /blogs/vaani/index.html
+      - type: rewrite
+        source: /blogs/leaderboard
+        destination: /blogs/leaderboard/index.html
+      - type: rewrite
+        source: /blogs/internship-hybrowlabs
+        destination: /blogs/internship-hybrowlabs/index.html
+      - type: rewrite
+        source: /blogs/internship-akkuraa
+        destination: /blogs/internship-akkuraa/index.html
+      - type: rewrite
+        source: /blogs/internship-bluestock
+        destination: /blogs/internship-bluestock/index.html
+      - type: rewrite
+        source: /blogs/internship-elite-tech
+        destination: /blogs/internship-elite-tech/index.html
+      - type: rewrite
         source: /*
         destination: /index.html

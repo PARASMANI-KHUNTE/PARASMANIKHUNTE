@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { BookOpen, Clock, ArrowRight } from "lucide-react";
+import { BookOpen, Clock, ArrowRight, Search, X } from "lucide-react";
 import { blogs } from "../data/blogs";
 import { useTheme } from "../context/ThemeContext";
 import BlogThumbnail from "../components/BlogThumbnail";
@@ -8,10 +8,22 @@ import BlogThumbnail from "../components/BlogThumbnail";
 const Blogs = () => {
   const { isDarkMode } = useTheme();
   const [filter, setFilter] = useState("All");
+  const [query, setQuery] = useState("");
 
   const filters = ["All", "Journey", "Project", "Internship"];
-  const filteredBlogs =
-    filter === "All" ? blogs : blogs.filter((b) => b.type === filter);
+  const normalizedQuery = query.trim().toLowerCase();
+  const filteredBlogs = blogs.filter((b) => {
+    const matchesTab = filter === "All" || b.type === filter;
+    if (!matchesTab) return false;
+    if (!normalizedQuery) return true;
+    return (
+      b.title.toLowerCase().includes(normalizedQuery) ||
+      b.summary.toLowerCase().includes(normalizedQuery) ||
+      (b.tag && b.tag.toLowerCase().includes(normalizedQuery)) ||
+      (Array.isArray(b.techStack) &&
+        b.techStack.some((t) => t.toLowerCase().includes(normalizedQuery)))
+    );
+  });
 
   return (
     <div
@@ -35,8 +47,35 @@ const Blogs = () => {
           </p>
         </div>
 
-        {/* Filter Tabs */}
-        <div className="flex justify-center gap-2">
+        {/* Search & Filter Tabs */}
+        <div className="space-y-4">
+          <div className="relative max-w-md mx-auto">
+            <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search posts by title, topic, or tech stack..."
+              aria-label="Search blog posts"
+              className={`w-full pl-10 pr-9 py-2.5 rounded-full text-sm border outline-none transition-colors ${
+                isDarkMode
+                  ? "bg-gray-800 border-gray-700 text-white placeholder-gray-400 focus:border-amber-500"
+                  : "bg-white border-gray-200 text-gray-900 placeholder-gray-500 focus:border-amber-500"
+              }`}
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery("")}
+                aria-label="Clear search"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-amber-500"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+
+          <div className="flex flex-wrap justify-center gap-2">
           {filters.map((tab) => {
             const active = filter === tab;
             const label =
@@ -58,9 +97,17 @@ const Blogs = () => {
               </button>
             );
           })}
+          </div>
         </div>
 
         {/* Blog Grid */}
+        {filteredBlogs.length === 0 ? (
+          <div className={`text-center py-16 rounded-2xl border ${
+            isDarkMode ? "bg-gray-800/40 border-gray-800 text-gray-400" : "bg-white border-gray-200 text-gray-500"
+          }`}>
+            No posts match &ldquo;{query}&rdquo;.
+          </div>
+        ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {filteredBlogs.map((post) => (
             <article
@@ -163,6 +210,7 @@ const Blogs = () => {
             </article>
           ))}
         </div>
+        )}
       </div>
     </div>
   );

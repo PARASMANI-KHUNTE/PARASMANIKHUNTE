@@ -13,14 +13,21 @@ import {
   siOpentelemetry,
   siPostgresql,
   siQdrant,
+  siReact,
   siRedis,
-  siTypescript
+  siSocketdotio,
+  siTypescript,
+  siWebrtc
 } from "simple-icons";
 
 const BRAND_ICON_MAP = {
   "Node.js": siNodedotjs,
   TypeScript: siTypescript,
   Express: siExpress,
+  React: siReact,
+  "React Native": siReact,
+  "Socket.IO": siSocketdotio,
+  WebRTC: siWebrtc,
   FastAPI: siFastapi,
   PostgreSQL: siPostgresql,
   MongoDB: siMongodb,
@@ -50,7 +57,7 @@ const SkillIcon = ({ skill, className = "w-4 h-4 shrink-0" }) => {
     );
   }
 
-  if (skill === "RAG") {
+  if (skill === "RAG" || skill === "LLM Pipelines") {
     return <BookOpenCheck className={`${className} text-amber-500`} aria-hidden="true" />;
   }
 

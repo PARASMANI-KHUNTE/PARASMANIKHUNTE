@@ -1,5 +1,15 @@
 export const experienceData = [
   {
+    id: "akkuraa-freelance",
+    role: "Freelance Developer",
+    company: "Akkuraa IT Services",
+    companyUrl: "https://internshala.com/company/akkuraa-it-services-1732513752/",
+    duration: "May-Jul 2025",
+    location: "Bangalore, Remote",
+    result: "Built a full-stack cafe automation system using AI-assisted development workflows, covering ordering, menu management, and backend REST APIs.",
+    certificateUrl: null
+  },
+  {
     id: "hybrowlabs",
     role: "Technical Intern",
     company: "Hybrowlabs Technologies",

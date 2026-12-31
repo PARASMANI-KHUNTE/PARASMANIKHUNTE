@@ -1,5 +1,55 @@
 export const projects = [
-  // FEATURED PROJECT 1: Zuvo
+  // LIVE & RUNNING (FEATURED TOP)
+  {
+    slug: "mycircle",
+    title: "MyCircle - Hyperlocal Exchange Platform",
+    oneLiner: "Hyperlocal exchange platform for jobs, services, sales, rentals, and barter across web and mobile.",
+    problem: "Local classifieds and community boards lack real-time coordination and often expose users' exact coordinates. MyCircle connects nearby users for jobs, services, rentals, and barter while keeping exact locations private.",
+    myRole: "Built the monorepo spanning the Node.js/Express REST and Socket.IO API, the React Vite web client, and the React Native TypeScript mobile app with Dockerized backend orchestration.",
+    stack: ["React", "React Native", "TypeScript", "Node.js", "Express", "MongoDB", "Socket.IO", "Redis"],
+    category: "Full-Stack",
+    status: "live",
+    metrics: [],
+    hardestProblem: "Delivering low-latency proximity discovery and real-time updates consistently across both web and bare React Native mobile clients without leaking exact user coordinates.",
+    architectureImage: null,
+    architectureMermaid: `flowchart TD
+    Web[React Web Client] --> Server[Node.js / Express API]
+    Mobile[React Native Mobile] --> Server
+    Server --> Realtime[Socket.IO Gateway]
+    Server --> Cache[(Redis)]
+    Server --> Database[(MongoDB)]`,
+    liveUrl: "https://mycircle-9gm5.onrender.com",
+    thumbnail: "/thumbnails/mycircle.webp",
+    repoUrl: "https://github.com/PARASMANI-KHUNTE/MyCircle",
+    demoVideoUrl: null,
+    featured: true
+  },
+  {
+    slug: "vaani",
+    title: "Vaani - Real-Time Messaging Platform",
+    oneLiner: "Real-time messaging platform supporting 1-to-1/group chats, presence, and media sharing.",
+    stack: ["React", "Node.js", "Express", "Socket.io", "MongoDB"],
+    category: "Full-Stack",
+    status: "live",
+    liveUrl: "https://vaani-11o3.onrender.com",
+    thumbnail: "/thumbnails/vaani.webp",
+    repoUrl: "https://github.com/PARASMANI-KHUNTE/Vaani",
+    featured: true
+  },
+  {
+    slug: "leaderboard",
+    title: "Leaderboard",
+    oneLiner: "Real-time academic and competitive leaderboard platform with Redis Sorted Sets, Socket.IO updates, and React/Expo clients.",
+    stack: ["React", "Node.js", "Express", "MongoDB", "Redis", "Socket.io", "Tailwind CSS"],
+    category: "Full-Stack",
+    status: "live",
+    liveUrl: "https://leaderboard-xgi1.onrender.com/",
+    thumbnail: "/thumbnails/leaderboard.webp",
+    repoUrl: "https://github.com/PARASMANI-KHUNTE/Leaderboard",
+    featured: true
+  },
+
+  // MORE ADVANCED & CURRENTLY WORKING (FEATURED)
   {
     slug: "zuvo",
     title: "Zuvo - Distributed Microservices Platform",
@@ -21,6 +71,7 @@ export const projects = [
       "Nginx"
     ],
     category: "Distributed Systems",
+    status: "active",
     metrics: [
       { label: "Architecture", value: "13 Microservices + Gateway" },
       { label: "Automated Tests", value: "188 Passing" }
@@ -52,7 +103,17 @@ export const projects = [
     demoVideoUrl: null,
     featured: true
   },
-  // FEATURED PROJECT 2: Kimiko
+  {
+    slug: "synapse",
+    title: "SYNAPSE - Local Multimodal AI Assistant",
+    oneLiner: "Local multimodal AI assistant using local model routing, FAISS RAG, and multi-modal speech/vision.",
+    stack: ["Python", "Ollama", "FAISS", "RAG"],
+    category: "Data and AI",
+    status: "active",
+    liveUrl: null,
+    repoUrl: "https://github.com/PARASMANI-KHUNTE/LLMContext",
+    featured: true
+  },
   {
     slug: "kimiko",
     title: "Kimiko - Local Multimodal Vision & RAG Pipeline",
@@ -75,6 +136,7 @@ export const projects = [
       "Docker"
     ],
     category: "Data and AI",
+    status: "active",
     metrics: [
       { label: "Memory Tiers", value: "3-Tier (PG / Qdrant / Redis)" },
       { label: "Unit & Schema Tests", value: "53+ Passing" }
@@ -101,30 +163,6 @@ export const projects = [
     demoVideoUrl: null,
     featured: true
   },
-  // FEATURED PROJECT 3: MyCircle
-  {
-    slug: "mycircle",
-    title: "MyCircle - Hyperlocal Exchange Platform",
-    oneLiner: "Hyperlocal exchange platform for jobs, services, sales, rentals, and barter across web and mobile.",
-    problem: "Local classifieds and community boards lack real-time coordination and often expose users' exact coordinates. MyCircle connects nearby users for jobs, services, rentals, and barter while keeping exact locations private.",
-    myRole: "Built the monorepo spanning the Node.js/Express REST and Socket.IO API, the React Vite web client, and the React Native TypeScript mobile app with Dockerized backend orchestration.",
-    stack: ["React", "React Native", "TypeScript", "Node.js", "Express", "MongoDB", "Socket.IO", "Redis"],
-    category: "Full-Stack",
-    metrics: [],
-    hardestProblem: "Delivering low-latency proximity discovery and real-time updates consistently across both web and bare React Native mobile clients without leaking exact user coordinates.",
-    architectureImage: null,
-    architectureMermaid: `flowchart TD
-    Web[React Web Client] --> Server[Node.js / Express API]
-    Mobile[React Native Mobile] --> Server
-    Server --> Realtime[Socket.IO Gateway]
-    Server --> Cache[(Redis)]
-    Server --> Database[(MongoDB)]`,
-    liveUrl: "https://mycircle-9gm5.onrender.com",
-    thumbnail: "/thumbnails/mycircle.webp",
-    repoUrl: "https://github.com/PARASMANI-KHUNTE/MyCircle",
-    demoVideoUrl: null,
-    featured: true
-  },
 
   // MORE PROJECTS (featured: false - only those with liveUrl or repoUrl)
   {
@@ -148,40 +186,10 @@ export const projects = [
     repoUrl: "https://github.com/PARASMANI-KHUNTE/Whiteboard.io",
     demoVideoUrl: null,
     featured: false
-  },
-  {
-    slug: "synapse",
-    title: "SYNAPSE - Local Multimodal AI Assistant",
-    oneLiner: "Local multimodal AI assistant using local model routing, FAISS RAG, and multi-modal speech/vision.",
-    stack: ["Python", "Ollama", "FAISS", "RAG"],
-    category: "Data and AI",
-    liveUrl: null,
-    repoUrl: "https://github.com/PARASMANI-KHUNTE/LLMContext",
-    featured: false
-  },
-  {
-    slug: "vaani",
-    title: "Vaani - Real-Time Messaging Platform",
-    oneLiner: "Real-time messaging platform supporting 1-to-1/group chats, presence, and media sharing.",
-    stack: ["React", "Node.js", "Express", "Socket.io", "MongoDB"],
-    category: "Full-Stack",
-    liveUrl: "https://vaani-11o3.onrender.com",
-    thumbnail: "/thumbnails/vaani.webp",
-    repoUrl: "https://github.com/PARASMANI-KHUNTE/Vaani",
-    featured: false
-  },
-  {
-    slug: "leaderboard",
-    title: "Leaderboard",
-    oneLiner: "Real-time academic and competitive leaderboard platform with Redis Sorted Sets, Socket.IO updates, and React/Expo clients.",
-    stack: ["React", "Node.js", "Express", "MongoDB", "Redis", "Socket.io", "Tailwind CSS"],
-    category: "Full-Stack",
-    liveUrl: "https://leaderboard-xgi1.onrender.com/",
-    thumbnail: "/thumbnails/leaderboard.webp",
-    repoUrl: "https://github.com/PARASMANI-KHUNTE/Leaderboard",
-    featured: false
   }
 ];
 
 export const featuredProjects = projects.filter((p) => p.featured);
+export const liveFeaturedProjects = featuredProjects.filter((p) => p.status === "live");
+export const activeFeaturedProjects = featuredProjects.filter((p) => p.status === "active");
 export const moreProjects = projects.filter((p) => !p.featured && (p.liveUrl || p.repoUrl));

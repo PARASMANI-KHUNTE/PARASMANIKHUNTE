@@ -1,14 +1,14 @@
 export const skillGroups = [
   {
-    category: "Backend",
-    skills: ["Node.js", "TypeScript", "Express", "FastAPI", "PostgreSQL", "MongoDB", "Redis"]
+    category: "Full-Stack & Backend",
+    skills: ["Node.js", "TypeScript", "Express", "React", "React Native", "FastAPI", "PostgreSQL", "MongoDB", "Redis", "Socket.IO", "WebRTC"]
   },
   {
-    category: "Data and AI",
-    skills: ["RAG", "Qdrant", "Ollama", "Celery/BullMQ"]
+    category: "Applied AI & RAG",
+    skills: ["LLM Pipelines", "RAG", "Qdrant", "Ollama", "Celery/BullMQ"]
   },
   {
-    category: "Tooling",
+    category: "Tooling & DevOps",
     skills: ["Docker", "GitHub Actions", "OpenTelemetry", "Linux"]
   }
 ];

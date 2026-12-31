@@ -4,9 +4,9 @@ import { blogs } from "./blogs.js";
 export const SITE_URL = "https://parasmanikhunte.onrender.com";
 
 const DEFAULT_META = {
-  title: "Parasmani Khunte | Backend / Full-Stack Developer",
+  title: "Parasmani Khunte | Full-Stack Developer & Applied AI Engineer",
   description:
-    "I build scalable web and mobile applications with a strong focus on backend engineering, API architecture, distributed systems, and event-driven applications using Node.js, TypeScript, Python, and React Native.",
+    "Full-stack developer building scalable web and mobile applications with Node.js, React, React Native, TypeScript, and Python, with applied AI capabilities in LLM orchestration and RAG pipelines.",
   path: "/"
 };
 
